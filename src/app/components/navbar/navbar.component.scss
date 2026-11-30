@@ -1,0 +1,40 @@
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 24px;
+    background: var(--color-primary);
+}
+
+a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+
+a:hover {
+    background: var(--color-primary-hover);
+}
+
+a.active {
+    background: var(--color-bg);
+    color: var(--color-text);
+}
+
+app-language-switcher {
+    margin-left: auto;
+}
+
+@media (max-width: 500px) {
+    nav {
+        gap: 8px;
+        padding: 8px 12px;
+    }
+    a {
+        padding: 4px 8px;
+        font-size: 14px;
+    }
+}

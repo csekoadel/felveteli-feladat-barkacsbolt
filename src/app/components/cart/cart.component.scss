@@ -1,0 +1,89 @@
+:host {
+    display: block;
+    margin-top: 16px;
+    padding: 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+}
+
+h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+}
+
+ul {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+}
+
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+li.empty {
+    color: var(--color-primary);
+    font-style: italic;
+}
+
+button {
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button.remove {
+    padding: 4px 10px;
+    background: transparent;
+    color: var(--color-error);
+    border: 1px solid var(--color-error);
+}
+
+button.remove:hover {
+    background: var(--color-error);
+    color: #ffffff;
+}
+
+button.buy {
+    width: 100%;
+    padding: 10px;
+    background: var(--color-primary);
+    color: #ffffff;
+    border: none;
+}
+
+button.buy:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+}
+
+button.buy:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.message {
+    margin: 0 0 12px;
+    padding: 10px;
+    border-radius: 4px;
+    background: var(--color-success);
+    color: #ffffff;
+}
+
+.message.error {
+    background: var(--color-error);
+}
+
+@media (max-width: 500px) {
+     :host {
+        padding: 12px;
+    }
+    li {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}

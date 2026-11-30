@@ -6,6 +6,7 @@ import { ToolName } from "../../enums/tool-name";
 import { Category } from "../../enums/category";
 import { CartService } from "../../services/cart.service";
 import { Cart } from '../../components/cart/cart.component';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   imports: [TranslatePipe, Cart],
@@ -27,17 +28,37 @@ export class StockList {
 }
 
   protected loadTools(): void {
-    this.toolApi.getTools().subscribe({
-      next: (response)=> this.tools.set(response),
-    })
-  }
+  this.toolApi.getTools().subscribe({
+    next: (response) => this.tools.set(response),
+    error: (err: HttpErrorResponse) => {
+      if (err.status === 0) {
+        this.message.set('ERRORS.SERVER_UNAVAILABLE');
+      } else {
+        this.message.set('ERRORS.GENERIC');
+      }
+    },
+  });
+}
   protected increaseStock(id: string, quantity: number): void {
   if (!Number.isInteger(quantity) || quantity < 1) {
     return;
   }
   this.toolApi.addStock(id, quantity).subscribe({
-    next: () => this.loadTools(),
-  });
+  next: () => {
+    this.message.set(null);
+    this.loadTools();
+  },
+  error: (err: HttpErrorResponse) => {
+    if (err.status === 0) {
+      this.message.set('ERRORS.SERVER_UNAVAILABLE');
+    } else if (err.status === 404) {
+      this.message.set('ERRORS.NOT_FOUND');
+      this.loadTools();
+    } else {
+      this.message.set('ERRORS.GENERIC');
+    }
+  },
+});
   
   }
   protected removeTool(id:string):void{
@@ -46,10 +67,19 @@ export class StockList {
         this.message.set(null);
       this.loadTools();
     },
-    error: () =>{
-      this.message.set('ERRORS.STOCK_NOT_EMPTY');
+    error: (err: HttpErrorResponse) => {
+      if (err.status === 409) {
+          this.message.set('ERRORS.STOCK_NOT_EMPTY');
+      } else if (err.status === 0) {
+          this.message.set('ERRORS.SERVER_UNAVAILABLE');
+      } else if (err.status === 404) {
+        this.message.set('ERRORS.NOT_FOUND');
+        this.loadTools();
+      } else {
+        this.message.set('ERRORS.GENERIC');
+      }
     },
-  });
+    });
   }
   protected readonly filteredTools = computed(() =>{
     const category = this.filterCategory();

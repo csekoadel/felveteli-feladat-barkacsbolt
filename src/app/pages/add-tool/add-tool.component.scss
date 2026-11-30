@@ -1,0 +1,93 @@
+:host {
+    display: block;
+    padding: 24px;
+}
+
+.card {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+select,
+input {
+    padding: 8px;
+    background: var(--color-input);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font: inherit;
+}
+
+select:focus,
+input:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+}
+
+select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button {
+    padding: 10px;
+    background: var(--color-primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.message {
+    margin: 0;
+    padding: 10px;
+    border-radius: 4px;
+    background: var(--color-success);
+    color: #ffffff;
+}
+
+.message.error {
+    background: var(--color-error);
+}
+
+@media (max-width: 500px) {
+     :host {
+        padding: 12px;
+    }
+    .card {
+        padding: 16px;
+    }
+}

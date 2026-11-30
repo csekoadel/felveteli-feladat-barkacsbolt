@@ -50,7 +50,10 @@
     "ERRORS": {
         "GENERIC": "Hiba történt, próbáld újra.",
         "STOCK_NOT_EMPTY": "Csak elfogoyott eszköz törölhető",
-        "INSUFFICIENT_STOCK": "Nincs elég készlet."
+        "INSUFFICIENT_STOCK": "Nincs elég készlet.",
+        "SERVER_UNAVAILABLE": "A szerver nem elérhető",
+        "NOT_FOUND": "Az adatok időközben megváltoztak, a lista frissült. Kérlek, próbáld újra."
+
     },
     "STOCK_LIST_PAGE": {
         "NAME": "Megnevezés",
@@ -71,6 +74,7 @@
         "QUANTITY": "Mennyiség",
         "REMOVE": "Eltávolítás",
         "BUY": "Vásárlás",
-        "SUCCESS": "Sikeres vásárlás!"
+        "SUCCESS": "Sikeres vásárlás!",
+        "PIECES": "db"
     }
 }

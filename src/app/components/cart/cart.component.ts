@@ -3,6 +3,7 @@ import { ToolApi } from "../../services/tool-api.service";
 import { CartService } from "../../services/cart.service";
 import { Purchase } from "../../models/purchase";
 import { TranslatePipe } from '@ngx-translate/core';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   imports: [TranslatePipe],
@@ -27,9 +28,19 @@ export class Cart {
         this.message.set('CART.SUCCESS');
         this.purchased.emit();
       },
-      error: () => {
-        this.message.set('ERRORS.INSUFFICIENT_STOCK')
-      }
+      error: (err: HttpErrorResponse) => {
+          if (err.status === 409) {
+           this.message.set('ERRORS.INSUFFICIENT_STOCK');
+      } else if (err.status === 0) {
+            this.message.set('ERRORS.SERVER_UNAVAILABLE');
+      } else if (err.status === 404) {
+      this.message.set('ERRORS.NOT_FOUND');
+      this.cartService.clear();
+      this.purchased.emit();
+      } else {
+      this.message.set('ERRORS.GENERIC');
+    }
+  },
     })
   }
 }

@@ -5,8 +5,10 @@ import { Category } from "../../enums/category";
 import { GroupedCatalog } from "../../models/grouped-catalog";
 import { TranslatePipe } from "@ngx-translate/core";
 import { ToolName } from "../../enums/tool-name";
-import { Tool } from "../../models/tool";
 import { NewTool } from "../../models/new-tool";
+import { HttpErrorResponse } from '@angular/common/http';
+
+
 
 @Component({
   imports: [TranslatePipe],
@@ -54,7 +56,7 @@ export class AddTool {
   protected save(): void{
     const category = this.selectedCategory();
     const tool =this.selectedTool();
-    if(!this.canSave || !category || !tool){
+    if(!this.canSave() || !category || !tool){
       return;
     }
   
@@ -66,9 +68,14 @@ export class AddTool {
         this.selectedTool.set(null);
         this.quantity.set(1);
       },
-      error: () =>{
-        this.message.set('ERRORS.GENERIC');
-      },
+      error: (err: HttpErrorResponse) => {
+
+    if (err.status === 0) {
+      this.message.set('ERRORS.SERVER_UNAVAILABLE');
+    } else {
+      this.message.set('ERRORS.GENERIC');
+    }
+  },
     });
   }
 

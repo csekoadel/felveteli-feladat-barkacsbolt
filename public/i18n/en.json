@@ -50,7 +50,9 @@
     "ERRORS": {
         "GENERIC": "Something went wrong, please try again",
         "STOCK_NOT_EMPTY": "Only out-of stock tools can be delete",
-        "INSUFFICIENT_STOCK": "Not enough stock."
+        "INSUFFICIENT_STOCK": "Not enough stock.",
+        "SERVER_UNAVAILABLE": "The server is unavailable.",
+        "NOT_FOUND": "The data has changed in the meantime, the list has been refreshed. Please try again."
     },
     "STOCK_LIST_PAGE": {
         "NAME": "Name",
@@ -71,6 +73,7 @@
         "QUANTITY": "Quantity",
         "REMOVE": "Remove",
         "BUY": "Buy",
-        "SUCESS": "Purchase successful!"
+        "SUCESS": "Purchase successful!",
+        "PIECES": "pcs"
     }
 }

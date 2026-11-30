@@ -1,15 +1,22 @@
-<title>{{'CART.TITLE' | translate}}</title>
-@if (message(); as msg){
-<p>{{msg |translate}}
-</p>}
+<h2>{{ 'CART.TITLE' | translate }}</h2>
+
+@if (message(); as msg) {
+<p class="message" [class.error]="msg.startsWith('ERRORS')">{{ msg | translate }}</p>
+}
+
 <ul>
     @for (item of cartService.items(); track item.toolId) {
     <li>
-        {{ 'TOOLS.' + item.name| translate }} – {{ item.quantity}}
-        <button type="button" (click)="cartService.remove(item.toolId)">{{ 'CART.REMOVE' | translate }}</button>
+        <span>{{ 'TOOLS.' + item.name | translate }} – {{ item.quantity }} {{'CART.PIECES' | translate}}</span>
+        <button type="button" class="remove" (click)="cartService.remove(item.toolId)">
+        {{ 'CART.REMOVE' | translate }}
+      </button>
     </li>
     } @empty {
-    <li>{{ 'CART.EMPTY' | translate }}</li>
+    <li class="empty">{{ 'CART.EMPTY' | translate }}</li>
     }
 </ul>
-<button type="button" [disabled]="cartService.items().length === 0" (click)="buy()">{{ 'CART.BUY' | translate }}</button>
+
+<button type="button" class="buy" [disabled]="cartService.items().length === 0" (click)="buy()">
+  {{ 'CART.BUY' | translate }}
+</button>

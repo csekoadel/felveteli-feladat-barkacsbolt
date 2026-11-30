@@ -1,0 +1,148 @@
+:host {
+    display: block;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 16px;
+    margin-bottom: 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+}
+
+.filter {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.filter label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.filter select {
+    min-width: 200px;
+    padding: 6px 8px;
+    background: var(--color-input);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.filter select:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+}
+
+.message {
+    margin: 0 0 16px;
+    padding: 10px;
+    border-radius: 4px;
+    background: var(--color-success);
+    color: #ffffff;
+}
+
+.message.error {
+    background: var(--color-error);
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    padding: 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 8px 12px;
+    text-align: center;
+    border-bottom: 1px solid var(--color-border);
+}
+
+th {
+    background: var(--color-primary);
+    color: #ffffff;
+}
+
+tbody tr:nth-child(even) {
+    background: var(--color-input);
+}
+
+.action {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+input[type="number"] {
+    width: 60px;
+    padding: 4px 6px;
+    background: var(--color-input);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font: inherit;
+}
+
+input[type="number"]:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+}
+
+button {
+    padding: 4px 10px;
+    font-size: 14px;
+    background: var(--color-primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+     :host {
+        padding: 12px;
+    }
+    .filters {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .filter select {
+        min-width: 0;
+        width: 100%;
+    }
+    .table-wrapper {
+        padding: 8px;
+    }
+    th,
+    td {
+        padding: 6px 8px;
+        white-space: nowrap;
+    }
+}
